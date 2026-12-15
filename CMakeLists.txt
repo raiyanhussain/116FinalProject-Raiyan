@@ -13,5 +13,7 @@ add_executable(untitled2 main.cpp
         Classmate.h
         Bank.h
         Bank.cpp
-        "person (1).cpp")
+        game.cpp
+        classmate.cpp
+        person.cp)
 
