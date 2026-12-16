@@ -2,9 +2,9 @@
 #include "Question.h"
 #include <cstdlib>
 
-Classmate::Classmate(std::string name,
+classmate::classmate(std::string name,
                      std::string strongSubject,
-                     int scores[]) : Person(name) {
+                     const int scores[]) : Person(name) {
 
     this->strongSubject = strongSubject;
     currentAnswer = "";
@@ -14,7 +14,7 @@ Classmate::Classmate(std::string name,
     }
 }
 
-int Classmate::getConfidence(std::string subject) const {
+int classmate::getConfidence(std::string subject) const {
     std::string subjects[10] = {
         "Math",
         "Science",
@@ -37,7 +37,7 @@ int Classmate::getConfidence(std::string subject) const {
     return 0;
 }
 
-void Classmate::giveAnswer(Question* q) {
+std::string classmate::giveAnswer(Question* q) {
     int chance = getConfidence(q->getSubject());
     int number = rand() % 100;
 
@@ -65,12 +65,13 @@ void Classmate::giveAnswer(Question* q) {
             }
         }
     }
-}
-
-std::string Classmate::getAnswer() const {
     return currentAnswer;
 }
 
-std::string Classmate::getStrongSubject() const {
+std::string classmate::getAnswer() const {
+    return currentAnswer;
+}
+
+std::string classmate::getStrongSubject() const {
     return strongSubject;
 }
