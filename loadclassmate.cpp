@@ -1,5 +1,5 @@
 #include "Game.h"
-#include "Classmate.h"
+#include "classmate.h"
 
 /**
  * need Game.h to compare so this is jyst the draft
