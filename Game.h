@@ -5,7 +5,7 @@
 #include <vector>
 
 #include "Bank.h"
-#include "Classmate.h"
+#include "classmate.h"
 #include "Contestant.h"
 #include "Question.h"
 
