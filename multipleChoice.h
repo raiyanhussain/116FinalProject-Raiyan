@@ -1,7 +1,7 @@
 #ifndef MULTIPLECHOICE_H
 #define MULTIPLECHOICE_H
 
-#include "Question.h"
+#include "question.h"
 #include <string>
 
 class multipleChoice: public Question {

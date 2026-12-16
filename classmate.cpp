@@ -1,8 +1,8 @@
 #include "classmate.h"
-#include "Question.h"
+#include "question.h"
 #include <cstdlib>
 
-classmate::classmate(std::string name,
+Classmate::Classmate(std::string name,
                      std::string strongSubject,
                      const int scores[]) : Person(name) {
 
@@ -14,7 +14,7 @@ classmate::classmate(std::string name,
     }
 }
 
-int classmate::getConfidence(std::string subject) const {
+int Classmate::getConfidence(std::string subject) const {
     std::string subjects[10] = {
         "Math",
         "Science",
@@ -37,7 +37,7 @@ int classmate::getConfidence(std::string subject) const {
     return 0;
 }
 
-std::string classmate::giveAnswer(Question* q) {
+std::string Classmate::giveAnswer(Question* q) {
     int chance = getConfidence(q->getSubject());
     int number = rand() % 100;
 
@@ -68,10 +68,10 @@ std::string classmate::giveAnswer(Question* q) {
     return currentAnswer;
 }
 
-std::string classmate::getAnswer() const {
+std::string Classmate::getAnswer() const {
     return currentAnswer;
 }
 
-std::string classmate::getStrongSubject() const {
+std::string Classmate::getStrongSubject() const {
     return strongSubject;
 }

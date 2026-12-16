@@ -11,7 +11,7 @@ add_executable(untitled2
         trueFalseQuestion.h
         multipleChoice.cpp
         multipleChoice.h
-        Classmate.h
+        classmate.h
         classmate.cpp
         Bank.cpp
         Bank.h

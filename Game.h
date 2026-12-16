@@ -7,7 +7,7 @@
 #include "Bank.h"
 #include "classmate.h"
 #include "Contestant.h"
-#include "Question.h"
+#include "question.h"
 
 class Game {
 private:
