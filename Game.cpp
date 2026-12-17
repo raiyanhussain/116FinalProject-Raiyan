@@ -8,6 +8,9 @@
 #include <limits>
 #include <utility>
 
+static const int SUBJECT_QUESTION_COUNT = 10;
+static const int BONUS_INDEX = 10;
+
 Game::Game()
     : contestant("Player"), chosenClassmate(nullptr),
       bank(), currentQuestionIndex(0) {}
@@ -28,7 +31,7 @@ void Game::start() {
     std::cout << "Enter your name: ";
     std::getline(std::cin, playerName);
     if (!playerName.empty()) {
-        contestant = Contestant(playerName);
+        contestant.setName(playerName);
     }
 
     std::cout << "\nRULES:\n";
@@ -96,12 +99,18 @@ void Game::showMenu() const {
 
     if (currentQuestionIndex < static_cast<int>(questions.size())) {
         std::cout << "Next Question Value: $" << bank.getNextAmount() << "\n";
-        std::cout << "Subjects still left to choose:\n";
 
-        for (int i = currentQuestionIndex; i < static_cast<int>(questions.size()); ++i) {
-            const Question* cq = questions[i];
-            std::cout << " " << (i - currentQuestionIndex + 1) << ") "
-                      << cq->getSubject() << "\n";
+        if (currentQuestionIndex < SUBJECT_QUESTION_COUNT) {
+            std::cout << "Subjects still left to choose:\n";
+            int displayCount = SUBJECT_QUESTION_COUNT - currentQuestionIndex;
+            if (displayCount > static_cast<int>(questions.size()) - currentQuestionIndex) {
+                displayCount = static_cast<int>(questions.size()) - currentQuestionIndex;
+            }
+            for (int i = 0; i < displayCount; ++i) {
+                const Question* cq = questions[currentQuestionIndex + i];
+                std::cout << " " << (i + 1) << ") "
+                          << cq->getSubject() << "\n";
+            }
         }
     }
     std::cout << "----------------------------------------\n";
@@ -112,27 +121,33 @@ void Game::playTurn() {
         return;
     }
 
-    bool isBonusQuestion = (currentQuestionIndex == 10);
+    bool isBonusQuestion = (currentQuestionIndex == BONUS_INDEX);
 
     if (!isBonusQuestion) {
-        int remaining = static_cast<int>(questions.size()) - currentQuestionIndex;
-        int pick = 0;
-        while (pick < 1 || pick > remaining) {
-            std::cout << "Pick a subject by entering its number (1-" << remaining << "): ";
-            if (!(std::cin >> pick)) {
-                std::cin.clear();
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                std::cout << "Invalid input.\n";
-            } else {
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                if (pick < 1 || pick > remaining) {
-                    std::cout << "Invalid subject number.\n";
+        int remainingSubjects = SUBJECT_QUESTION_COUNT - currentQuestionIndex;
+        if (remainingSubjects > static_cast<int>(questions.size()) - currentQuestionIndex) {
+            remainingSubjects = static_cast<int>(questions.size()) - currentQuestionIndex;
+        }
+        if (remainingSubjects > 1) {
+            int pick = 0;
+            while (pick < 1 || pick > remainingSubjects) {
+                std::cout << "Pick a subject by entering its number (1-"
+                          << remainingSubjects << "): ";
+                if (!(std::cin >> pick)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Invalid input.\n";
+                } else {
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    if (pick < 1 || pick > remainingSubjects) {
+                        std::cout << "Invalid subject number.\n";
+                    }
                 }
             }
-        }
 
-        int chosenIdx = currentQuestionIndex + (pick - 1);
-        std::swap(questions[currentQuestionIndex], questions[chosenIdx]);
+            int chosenIdx = currentQuestionIndex + (pick - 1);
+            std::swap(questions[currentQuestionIndex], questions[chosenIdx]);
+        }
     } else {
         std::cout << "\n*** FINAL $1,000,000 BONUS QUESTION ***\n";
         std::cout << "NO CHEATS ARE ALLOWED ON THIS QUESTION!\n\n";
@@ -147,19 +162,22 @@ void Game::playTurn() {
     }
 
     bool answered = false;
-    bool usedCheatThisTurn = false;
     std::string playerAnswer;
 
     while (!answered) {
-        if (!isBonusQuestion && !usedCheatThisTurn) {
+        if (!isBonusQuestion) {
             std::cout << "\nOptions:\n";
             std::cout << " 1) Answer the question\n";
-            std::cout << " 2) Use a cheat (Peek, Copy, Save)\n";
+            std::cout << " 2) Use Peek or Copy cheat\n";
             std::cout << " 3) Drop out\n";
             std::cout << "Choose an option: ";
 
             int option = 0;
-            std::cin >> option;
+            while (!(std::cin >> option) || (option < 1 || option > 3)) {
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                std::cout << "Invalid option. Enter 1, 2, or 3: ";
+            }
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
             if (option == 3) {
@@ -169,17 +187,19 @@ void Game::playTurn() {
                 std::cout << "Which cheat?\n";
                 std::cout << " 1) Peek (see classmate's answer)\n";
                 std::cout << " 2) Copy (copy classmate's answer)\n";
-                std::cout << " 3) Save (protects you if wrong)\n";
-                std::cout << "Choose cheat (1-3): ";
+                std::cout << "Choose cheat (1-2): ";
 
                 int cheatChoice = 0;
-                std::cin >> cheatChoice;
+                while (!(std::cin >> cheatChoice) || (cheatChoice < 1 || cheatChoice > 2)) {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout << "Invalid cheat choice. Enter 1 or 2: ";
+                }
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
                 Cheat* selectedCheat = nullptr;
                 if (cheatChoice == 1) selectedCheat = contestant.getCheat(0);
                 else if (cheatChoice == 2) selectedCheat = contestant.getCheat(1);
-                else if (cheatChoice == 3) selectedCheat = contestant.getCheat(2);
 
                 if (selectedCheat == nullptr || selectedCheat->isUsed()) {
                     std::cout << "That cheat has already been used or is invalid!\n";
@@ -189,20 +209,15 @@ void Game::playTurn() {
                 if (cheatChoice == 2) {
                     playerAnswer = chosenClassmate->getAnswer();
                     contestant.useCheat(selectedCheat, this);
-                    usedCheatThisTurn = true;
                     std::cout << "Copied classmate's answer: " << playerAnswer << "\n";
                     answered = true;
                     break;
                 } else {
                     contestant.useCheat(selectedCheat, this);
-                    usedCheatThisTurn = true;
                     continue;
                 }
             } else if (option == 1) {
                 // Proceed to answer
-            } else {
-                std::cout << "Invalid option. Try again.\n";
-                continue;
             }
         }
 
@@ -210,7 +225,9 @@ void Game::playTurn() {
         answered = true;
     }
 
-    if ((*currentQ == playerAnswer)) {
+    bool isCorrect = (*currentQ == playerAnswer);
+
+    if (isCorrect) {
         std::cout << "Correct! Moving up the money ladder.\n";
         contestant.incrementQuestionsCorrect();
         bank.increase();
@@ -222,12 +239,23 @@ void Game::playTurn() {
         }
     } else {
         std::cout << "Wrong answer!\n";
-        if (contestant.getHasSave() && !isBonusQuestion) {
-            std::cout << "Your Save cheat kept you in the game!\n";
+
+        std::string classmateAnswer = (chosenClassmate != nullptr)
+                                      ? chosenClassmate->getAnswer() : "";
+        bool classmateWasRight = (chosenClassmate != nullptr && (*currentQ == classmateAnswer));
+
+        if (!isBonusQuestion && contestant.getHasSave() && classmateWasRight) {
+            std::cout << "Your Save cheat rescued you because your classmate had the right answer!\n";
             contestant.setHasSave(false);
+            contestant.incrementQuestionsCorrect();
+            bank.increase();
             currentQuestionIndex++;
         } else {
-            std::cout << "You have no Save left. Game over!\n";
+            if (!isBonusQuestion && contestant.getHasSave() && !classmateWasRight) {
+                std::cout << "Your Save could not rescue you because your classmate's answer was also wrong.\n";
+            } else {
+                std::cout << "You have no Save left (or cannot use Save here). Game over!\n";
+            }
             bank.cashOutSaved();
             contestant.setStillPlaying(false);
         }
