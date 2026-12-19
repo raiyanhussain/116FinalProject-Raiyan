@@ -47,3 +47,4 @@ void bank::increase() {
 void bank::cashOutSaved() {
     balance = amountSaved;
 }
+

@@ -23,3 +23,4 @@ void multiplechoice::display() const {
     }
     std::cout<<"Enter A, B, C, or D: ";
 }
+

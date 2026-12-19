@@ -49,3 +49,4 @@ bool Contestant::getHasSave() const {
 void Contestant::setHasSave(bool value) {
     hasSave = value;
 }
+
