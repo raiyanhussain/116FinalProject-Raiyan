@@ -8,19 +8,8 @@ While you complete the game, you are obligated to use your three cheats, which a
 The controls of the game are quite simple. To select a classmate, you simply enter in 1,2, or 3, based on whatever option suits you. . Before each question is shown to you, you're shown a menu, that shows your current winnings, the current amount that you can successfully withdraw, and the remaining subjects left for you to choose from. When the menu is in view, you also have the option of dropping out by pressing D or D + enter key to drop out and save your winnings. Note that this is only available if the bank has $25,000 or more. Before being shown a question, you must choose a subject. which corresponds to the numbers one through nine.
 Remember that if you've chosen a subject, that subject will not appear for the remainder of the game. There are two types of questions you will see: true or false questions and multiple choice questions. . Once the question is displayed to you, you may make a choice whether you answer the question, use a cheat, or you drop out of the game by pressing 1, 2 or 3 accordingly. Once you reach the end of the game, you are shown a game over screen. which shows your name, the total questions you scored correctly, and your final winnings.
 
-Challenges
-There were a few major hurdles we had to overcome while completing this project. The first one was planning. We spend longer than intended deciding the features and the user experience of the game. We were constantly debating what header files and source files we actually needed in our final program. We looked at existing trivia games and realized we needed to think much simpler, since implementing those games in c++ was well beyond the scope of CS-116.
-Another challenge was version control. Since we were all working on different parts remotely, we needed a way to conveniently share work. To solve this problem with a fairly easy solution, we simply uploaded all of our files to GitHub and shared the links. So whenever somebody wanted to work on a project, they could simply clone our repo, and work on the separate files that they chose to work on.
-One of the major challenges in creating this game was finding appropriate questions to have in the game. We wanted these questions to be as accurate as possible to the real TV show. Thus, we had to spend longer than necessary researching exact questions and hard-coding them into our game, so that we have enough questions to run the game multiple times . We chose to hard code these games simply because we didn't want to parse from a file, because that was not within the scope of this class.
-Another challenge was connecting and debugging the different parts of our program. Since each group member worked on different classes, we sometimes faced compilation and linker errors when combining our code. For example, some function definitions were missing, and some source files were not included in the CMakeLists.txt file. To solve these problems, we carefully checked our header and source files, fixed naming inconsistencies, and rebuilt the program several times. This experience helped me better understand how different classes work together in C++ and improved my debugging skills.
-Another challenge we faced was implementing the Contestant and Classmate classes. We had to make sure that the contestant could answer questions, use cheats, and keep track of correct answers. For the Classmate class, we needed to generate answers based on each classmate’s confidence level and strongest subject. It took us several attempts to make these features work properly with the other classes. Through this process, we gained a better understanding of inheritance, constructors, and object-oriented programming in C++.
-
-Future Modifications
-If we were given more time, we would like to make this game more interactive by allowing multiple players to play at the same time. Our shortcut to this was just to hard-code classmates that have a probabilistic chance of getting the question right. Additionally, free response questions would add immersion to the game. Similarly, if we could use a graphics utility interface, we could make the user experience much more enjoyable, instead of simply outputting text.
-One future modification would be adding a player-versus-player (PvP) mode. Instead of playing alone, two players could compete against each other by answering questions and earning points. The player with the most points at the end would be the winner. This feature would make the game more competitive, interactive, and enjoyable when playing with friends.
-
-
-
-
-
-
+How to play:
+1.Open the project in CLion or whatever because we maily use Clion.
+2. Make sure all .cpp and .h files are included in the project.
+3.Click Run to start the game.
+4.Follow the instructions shown in the console.
