@@ -10,7 +10,15 @@ void Contestant::setName(std::string newName) {
 
 std::string Contestant::giveAnswer(Question* q) {
     std::string answer;
+
+    std::cout << "Enter your answer: ";
     std::getline(std::cin, answer);
+
+    while (answer.empty()) {
+        std::cout << "Please enter an answer: ";
+        std::getline(std::cin, answer);
+    }
+
     return answer;
 }
 Cheat* Contestant::getCheat(int index) {
