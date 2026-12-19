@@ -209,9 +209,5 @@ void game::loadQuestions() {
     }
 
 };
-
-
-
-
 // Builds the 50 subject questions (5 per subject, grouped by subject) and returns the filled pool.
 

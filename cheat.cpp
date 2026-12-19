@@ -46,5 +46,3 @@ void Save::use(game* g) {
     std::cout<<"Save is active. You can miss at most one problem!\n";
     used = true;
 }
-
-

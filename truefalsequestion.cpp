@@ -16,5 +16,3 @@ void truefalsequestion::display() const {
 };
 
 
-
-

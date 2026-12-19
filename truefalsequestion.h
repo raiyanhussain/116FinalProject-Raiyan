@@ -14,6 +14,4 @@ protected:
     bool checkAnswer(char guess);
 };
 
-
-
 #endif

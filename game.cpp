@@ -290,6 +290,3 @@ Question* game::getCurrentQuestion() const {
     return nullptr;
 }
 
-
-
-

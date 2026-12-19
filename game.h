@@ -39,8 +39,4 @@ public:
     bank& getBank();
     Question* getCurrentQuestion() const;
 };
-
-
-
-
 #endif // GAME_H

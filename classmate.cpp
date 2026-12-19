@@ -75,5 +75,3 @@ std::string Classmate::getAnswer() const {
 std::string Classmate::getStrongSubject() const {
     return strongSubject;
 }
-
-
