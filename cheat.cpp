@@ -47,3 +47,4 @@ void Save::use(game* g) {
     used = true;
 }
 
+
