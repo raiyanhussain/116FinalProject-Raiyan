@@ -18,7 +18,7 @@ multiplechoice::multiplechoice(std::string subject, std::string text, std::strin
 void multiplechoice::display() const {
     const char letters[4] = {'A', 'B', 'C', 'D'};
     std::cout<<"["<<subject<<"]"<<text<<std::endl;
-    for (int i=1; i <= 4; i++) {
+    for (int i=0; i < 4; i++) {
         std::cout<<" "<<letters[i]<<")"<<choices[i]<<std::endl;
     }
     std::cout<<"Enter A, B, C, or D: ";
