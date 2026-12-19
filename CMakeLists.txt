@@ -7,17 +7,20 @@ add_executable(untitled2
         main.cpp
         question.cpp
         question.h
-        trueFalseQuestion.cpp
-        trueFalseQuestion.h
-        multipleChoice.cpp
-        multipleChoice.h
+        truefalsequestion.cpp
+        truefalsequestion.h
+        multiplechoice.cpp
+        multiplechoice.h
         classmate.h
         classmate.cpp
-        Bank.cpp
-        Bank.h
-        Game.cpp
-        Game.h
+        bank.cpp
+        bank.h
+        game.cpp
+        game.h
         person.cpp
         person.h
-        loadQuestions.cpp
-        loadclassmate.cpp)
+        loadquestions.cpp
+        loadclassmate.cpp
+        cheat.cpp
+        contestant.cpp
+        contestant.h)

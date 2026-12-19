@@ -1,9 +1,12 @@
-
-#include "Contestant.h"
+#include "contestant.h"
 #include <iostream>
 
 Contestant::Contestant(std::string name)
-: Person(name), stillPlaying(true), questionsCorrect(0), hasSave(false) {}
+: Person(name), stillPlaying(true), questionsCorrect(0), hasSave(true) {}
+
+void Contestant::setName(std::string newName) {
+    name = newName;
+}
 
 std::string Contestant::giveAnswer(Question* q) {
     std::string answer;
@@ -16,7 +19,7 @@ Cheat* Contestant::getCheat(int index) {
     if (index == 2) return &saveCheat;
     return nullptr;
 }
-void Contestant::useCheat(Cheat* cheat, Game* game) {
+void Contestant::useCheat(Cheat* cheat, game* game) {
     if (cheat != nullptr) {
         cheat->use(game);
     }

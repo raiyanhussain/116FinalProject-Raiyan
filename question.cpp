@@ -1,7 +1,7 @@
 #include "question.h"
 #include <cctype>
 
-#include "trueFalseQuestion.h"
+#include "truefalsequestion.h"
 #include <stdexcept>
 
 // constructor

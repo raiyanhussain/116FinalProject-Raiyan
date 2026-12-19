@@ -1,21 +1,21 @@
-#include "Bank.h"
+#include "bank.h"
 
 // init everything to zero when the player starts
-Bank::Bank() {
+bank::bank() {
     balance = 0;
     amountSaved = 0;
     level =0;
 }
-int Bank::getBalance() const {
+int bank::getBalance() const {
     return balance;
 }
 
-int Bank::getAmountSaved() const {
+int bank::getAmountSaved() const {
     return amountSaved;
 }
 
 // we need to retrieve the dollar value of the next question
-int Bank::getNextAmount() const {
+int bank::getNextAmount() const {
     if (level < NUM_LEVELS) {
         return LADDER[level];
     }
@@ -23,18 +23,18 @@ int Bank::getNextAmount() const {
 }
 
 // implement isSafe, should check if level is above 5 to return a bool
-bool Bank::isSafe() const {
+bool bank::isSafe() const {
     return level >= safeLevel;
 }
 
-bool Bank::hasWon() const {
+bool bank::hasWon() const {
     return level == NUM_LEVELS;         // once you reach round 11
 }
 
 
 // first check if were not at the last level
 // balance = what dollar amount the last question was worth
-void Bank::increase() {
+void bank::increase() {
     if (level < NUM_LEVELS) {
         balance = LADDER[level];
         level++;
@@ -44,6 +44,6 @@ void Bank::increase() {
     }
 }
 // runs when a player answers incorrectly with no save
-void Bank::cashOutSaved() {
+void bank::cashOutSaved() {
     balance = amountSaved;
 }

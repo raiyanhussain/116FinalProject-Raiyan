@@ -1,9 +1,5 @@
-#include "Game.h"
-#include "Cheat.h"
-#include "Peek.h"
-#include "Copy.h"
-#include "Save.h"
-
+#include "game.h"
+#include "cheat.h"
 #include <iostream>
 #include <limits>
 #include <utility>
@@ -11,18 +7,18 @@
 static const int SUBJECT_QUESTION_COUNT = 10;
 static const int BONUS_INDEX = 10;
 
-Game::Game()
+game::game()
     : contestant("Player"), chosenClassmate(nullptr),
-      bank(), currentQuestionIndex(0) {}
+      questionBank(), currentQuestionIndex(0) {}
 
-Game::~Game() {
+game::~game() {
     for (Question* q : questions) {
         delete q;
     }
     questions.clear();
 }
 
-void Game::start() {
+void game::start() {
     std::cout << "========================================\n";
     std::cout << "   ARE YOU SMARTER THAN A 5TH GRADER?   \n";
     std::cout << "========================================\n\n";
@@ -44,7 +40,7 @@ void Game::start() {
     loadQuestions();
     chooseClassmate();
 
-    while (contestant.getStillPlaying() && !bank.hasWon()) {
+    while (contestant.getStillPlaying() && !questionBank.hasWon()) {
         showMenu();
 
         std::cout << "\nEnter 'D' to drop out and keep your winnings, "
@@ -63,7 +59,7 @@ void Game::start() {
     endGame();
 }
 
-void Game::chooseClassmate() {
+void game::chooseClassmate() {
     std::cout << "Choose a classmate to help you:\n";
     for (size_t i = 0; i < classmates.size(); ++i) {
         std::cout << " " << (i + 1) << ") " << classmates[i].getName()
@@ -91,14 +87,14 @@ void Game::chooseClassmate() {
               << "! Let's begin.\n\n";
 }
 
-void Game::showMenu() const {
+void game::showMenu() const {
     std::cout << "----------------------------------------\n";
     std::cout << "Player: " << contestant.getName()
-              << " | Current Winnings: $" << bank.getBalance()
-              << " | Safe Amount: $" << bank.getAmountSaved() << "\n";
+              << " | Current Winnings: $" << questionBank.getBalance()
+              << " | Safe Amount: $" << questionBank.getAmountSaved() << "\n";
 
     if (currentQuestionIndex < static_cast<int>(questions.size())) {
-        std::cout << "Next Question Value: $" << bank.getNextAmount() << "\n";
+        std::cout << "Next Question Value: $" << questionBank.getNextAmount() << "\n";
 
         if (currentQuestionIndex < SUBJECT_QUESTION_COUNT) {
             std::cout << "Subjects still left to choose:\n";
@@ -116,7 +112,7 @@ void Game::showMenu() const {
     std::cout << "----------------------------------------\n";
 }
 
-void Game::playTurn() {
+void game::playTurn() {
     if (currentQuestionIndex >= static_cast<int>(questions.size())) {
         return;
     }
@@ -230,10 +226,10 @@ void Game::playTurn() {
     if (isCorrect) {
         std::cout << "Correct! Moving up the money ladder.\n";
         contestant.incrementQuestionsCorrect();
-        bank.increase();
+        questionBank.increase();
         currentQuestionIndex++;
 
-        if (bank.hasWon()) {
+        if (questionBank.hasWon()) {
             std::cout << "\nCONGRATULATIONS! You answered the $1,000,000 question!\n";
             contestant.setStillPlaying(false);
         }
@@ -248,7 +244,7 @@ void Game::playTurn() {
             std::cout << "Your Save cheat rescued you because your classmate had the right answer!\n";
             contestant.setHasSave(false);
             contestant.incrementQuestionsCorrect();
-            bank.increase();
+            questionBank.increase();
             currentQuestionIndex++;
         } else {
             if (!isBonusQuestion && contestant.getHasSave() && !classmateWasRight) {
@@ -256,38 +252,38 @@ void Game::playTurn() {
             } else {
                 std::cout << "You have no Save left (or cannot use Save here). Game over!\n";
             }
-            bank.cashOutSaved();
+            questionBank.cashOutSaved();
             contestant.setStillPlaying(false);
         }
     }
 }
 
-void Game::endGame() const {
+void game::endGame() const {
     std::cout << "\n========================================\n";
     std::cout << "                GAME OVER               \n";
     std::cout << "========================================\n";
     std::cout << "Player: " << contestant.getName() << "\n";
     std::cout << "Questions Correct: " << contestant.getQuestionsCorrect() << "\n";
-    std::cout << "Final Winnings: $" << bank.getBalance() << "\n";
-    if (bank.getBalance() == 1000000) {
+    std::cout << "Final Winnings: $" << questionBank.getBalance() << "\n";
+    if (questionBank.getBalance() == 1000000) {
         std::cout << "You are officially SMARTER THAN A 5TH GRADER!\n";
     }
     std::cout << "========================================\n";
 }
 
-Contestant& Game::getContestant() {
+Contestant& game::getContestant() {
     return contestant;
 }
 
-Classmate* Game::getChosenClassmate() const {
+Classmate* game::getChosenClassmate() const {
     return chosenClassmate;
 }
 
-Bank& Game::getBank() {
-    return bank;
+bank& game::getBank() {
+    return questionBank;
 }
 
-Question* Game::getCurrentQuestion() const {
+Question* game::getCurrentQuestion() const {
     if (currentQuestionIndex < static_cast<int>(questions.size())) {
         return questions[currentQuestionIndex];
     }

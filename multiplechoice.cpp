@@ -1,7 +1,7 @@
-#include "multipleChoice.h"
+#include "multiplechoice.h"
 #include <iostream>
 
-multipleChoice::multipleChoice(std::string subject, std::string text, std::string choiceA, std::string choiceB, std::string choiceC, std::string choiceD,std::string correctAnswer) : Question(subject, text, correctAnswer) {
+multiplechoice::multiplechoice(std::string subject, std::string text, std::string choiceA, std::string choiceB, std::string choiceC, std::string choiceD,std::string correctAnswer) : Question(subject, text, correctAnswer) {
     choices[0] = choiceA;
     choices[1] = choiceB;
     choices[2] = choiceC;
@@ -15,7 +15,7 @@ multipleChoice::multipleChoice(std::string subject, std::string text, std::strin
  *  D. Benjamin Franklin
  *  Enter A, B, C, or D
  */
-void multipleChoice::display() const {
+void multiplechoice::display() const {
     const char letters[4] = {'A', 'B', 'C', 'D'};
     std::cout<<"["<<subject<<"]"<<text<<std::endl;
     for (int i=1; i <= 4; i++) {

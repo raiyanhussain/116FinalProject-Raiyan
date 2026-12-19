@@ -4,23 +4,23 @@
 #include <string>
 #include <vector>
 
-#include "Bank.h"
+#include "bank.h"
 #include "classmate.h"
-#include "Contestant.h"
+#include "contestant.h"
 #include "question.h"
 
-class Game {
+class game {
 private:
     Contestant contestant;
     std::vector<Classmate> classmates;
     Classmate* chosenClassmate;
     std::vector<Question*> questions;
-    Bank bank;
+    bank questionBank;
     int currentQuestionIndex;
 
 public:
-    Game();
-    ~Game();
+    game();
+    ~game();
 
     // Setup
     void start();
@@ -36,7 +36,7 @@ public:
     // Getters used by Peek / Copy / Save cheats
     Contestant& getContestant();
     Classmate* getChosenClassmate() const;
-    Bank& getBank();
+    bank& getBank();
     Question* getCurrentQuestion() const;
 };
 

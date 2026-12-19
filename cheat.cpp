@@ -1,9 +1,5 @@
-//
-// Created by raiya on 12/15/2026.
-//
-
-#include "Cheat.h"
-#include "Game.h"
+#include "cheat.h"
+#include "game.h"
 #include <iostream>
 
 Cheat::Cheat(std::string name) {
@@ -27,7 +23,7 @@ Peek::Peek() : Cheat("Peek") {
 
 }
 
-void Peek::use(Game* g) {
+void Peek::use(game* g) {
     Classmate* mate = g->getChosenClassmate();
     std::cout<<"You peek at "<<mate->getName()<<"'s paper...\n";
     std::cout<<mate->getName()<<" wrote: "<< mate->getAnswer()<<"\n";
@@ -37,7 +33,7 @@ void Peek::use(Game* g) {
 Copy::Copy() : Cheat("Copy") {
 
 }
-void Copy::use(Game* g) {
+void Copy::use(game* g) {
     std::cout<<"You copy "<< g->getChosenClassmate()->getName()<<"'s answer...\n";
     used = true;        // now we've used our copy
 }
@@ -45,7 +41,7 @@ void Copy::use(Game* g) {
 Save::Save() : Cheat("Save") {
 
 }
-void Save::use(Game* g) {
+void Save::use(game* g) {
     g->getContestant().setHasSave(true);
     std::cout<<"Save is active. You can miss at most one problem!\n";
     used = true;

@@ -10,13 +10,13 @@ const int LADDER[NUM_LEVELS] = {
 const int SAFE_AMOUNT = 25000; //safe amount to pull out when you reach this level
 
 //Bank class has: balance, saved, level
-class Bank {
+class bank {
 private:
     int balance;
     int amountSaved;
     int level;
 public:
-    Bank();
+    bank();
     int getBalance() const;
     int getAmountSaved() const;
     int getNextAmount() const;

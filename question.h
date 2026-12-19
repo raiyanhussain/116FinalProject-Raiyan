@@ -12,7 +12,6 @@ protected:
 public:
     Question(std::string subject, std::string text, std::string correctAnswer);             // questions have a subject, content (text), and a correctAnswer
     virtual ~Question();      // check the type at runtime (runtime polymorphism)
-    std::string getSubject();
     std::string getText();
     virtual void display() const =0;
     bool isCorrect(std::string answer) const;

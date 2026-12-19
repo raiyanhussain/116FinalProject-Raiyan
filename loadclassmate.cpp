@@ -1,10 +1,7 @@
-#include "Game.h"
+#include "game.h"
 #include "classmate.h"
 
-/**
- * need Game.h to compare so this is jyst the draft
- */
-void Game::loadClassmates() {
+void game::loadClassmates() {
     int scores1[NUM_SUBJECTS] = {
         95, 85, 60, 70, 65, 50, 55, 75, 80
     };
