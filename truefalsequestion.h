@@ -13,4 +13,5 @@ protected:
     void display() const override;   // override the abstract class's definition of display
     bool checkAnswer(char guess);
 };
+
 #endif

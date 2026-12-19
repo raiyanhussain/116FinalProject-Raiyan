@@ -35,4 +35,5 @@ public:
     void use(game* g) override;
 };
 
+
 #endif //FINAL_PROJECT_CS_116_CHEAT_H

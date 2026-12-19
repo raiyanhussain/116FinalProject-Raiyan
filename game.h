@@ -40,4 +40,5 @@ public:
     Question* getCurrentQuestion() const;
 };
 
+
 #endif // GAME_H

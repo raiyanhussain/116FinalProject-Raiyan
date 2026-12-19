@@ -22,3 +22,4 @@ void game::loadClassmates() {
     classmates.push_back(second);
     classmates.push_back(third);
 }
+

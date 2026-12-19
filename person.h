@@ -16,4 +16,5 @@ public:
     virtual std::string giveAnswer(Question* q) = 0;
 };
 
+
 #endif //FINAL_PERSON_H
